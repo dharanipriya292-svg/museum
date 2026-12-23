@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Art of Her Existence</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+    --gold: #d8bd83;
+    --ivory: #f3eadb;
+    --black: #0b0b0d;
+    --muted: #aaa39a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--black);
+    color: var(--ivory);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* BACKGROUND */
+
+.ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, #493c292b, transparent 55%),
+      radial-gradient(ellipse at 90% 90%, #302b381e, transparent 45%);
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .12;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+}
+
+/* ENTRANCE */
+
+#entrance {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    z-index: 1;
+}
+
+.entrance-content {
+    max-width: 750px;
+    animation: reveal 1.6s ease both;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 38px;
+}
+
+.main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(53px, 10vw, 105px);
+    line-height: .92;
+    font-weight: 300;
+    letter-spacing: -2px;
+}
+
+.main-title span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.entrance-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    color: #bcb3a5;
+    margin-top: 35px;
+    font-style: italic;
+}
+
+.enter-btn {
+    margin-top: 65px;
+    background: transparent;
+    border: 1px solid #b89d6b;
+    color: var(--gold);
+    padding: 17px 39px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    transition: .4s;
+}
+
+.enter-btn:hover {
+    background: var(--gold);
+    color: #101010;
+    box-shadow: 0 0 35px #c4a36c38;
+}
+
+.entrance-bottom {
+    position: absolute;
+    bottom: 27px;
+    color: #77716a;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+/* GALLERY */
+
+#gallery {
+    min-height: 100vh;
+    padding: 65px 7% 90px;
+    position: relative;
+    z-index: 1;
+    animation: reveal 1s ease;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ffffff18;
+    padding-bottom: 20px;
+    color: #a99c85;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.gallery-heading {
+    text-align: center;
+    padding: 90px 10px 65px;
+}
+
+.gallery-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(43px, 7vw, 75px);
+    font-weight: 300;
+}
+
+.gallery-heading p {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 17px;
+}
+
+.collection {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 55px 45px;
+}
+
+.art-card {
+    cursor: pointer;
+    transition: transform .5s;
+}
+
+.art-card:hover {
+    transform: translateY(-8px);
+}
+
+.artwork {
+    width: 100%;
+    aspect-ratio: 4/4.3;
+    padding: 12px;
+    background: linear-gradient(135deg, #b89b6a, #3c3428, #a98b58);
+    box-shadow: 0 15px 55px #00000080;
+}
+
+.painting {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #161719;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.painting::before,
+.painting::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+}
+
+.painting.one {
+    background:
+      radial-gradient(ellipse at 50% 42%, #f5c98b 0%, #b47c60 12%, transparent 30%),
+      radial-gradient(ellipse at 50% 70%, #51435b, transparent 55%),
+      linear-gradient(145deg, #111a23, #3b2638, #17141d);
+}
+.painting.one::before {
+    width: 45%;
+    height: 70%;
+    background: linear-gradient(140deg,#edb98c,#744d59);
+    top: 18%;
+    left: 28%;
+    border-radius: 50% 50% 35% 35%;
+    opacity: .65;
+}
+
+.painting.two {
+    background:
+      radial-gradient(circle at 50% 48%, #f3dba6 0%, #ba7e75 10%, transparent 35%),
+      radial-gradient(ellipse at 30% 90%, #746a91, transparent 55%),
+      linear-gradient(150deg,#202b37,#49394d,#171b23);
+}
+.painting.two::before {
+    width: 45%;
+    height: 45%;
+    border: 3px solid #e8cda0;
+    box-shadow: 0 0 35px #f2c98d77, inset 0 0 25px #eac98d55;
+    transform: rotate(45deg);
+}
+
+.painting.three {
+    background:
+      radial-gradient(ellipse at 50% 75%, #e9b76f 0%, transparent 40%),
+      linear-gradient(160deg,#172b35,#51413b,#171a1e);
+}
+.painting.three::before {
+    width: 20%;
+    height: 60%;
+    background: linear-gradient(#f0c98d,#876248);
+    left: 40%;
+    top: 20%;
+    border-radius: 50% 50% 10% 10%;
+    box-shadow: 0 0 60px #e6b97877;
+}
+
+.painting.four {
+    background:
+      radial-gradient(circle at 30% 40%, #c3a1bd, transparent 30%),
+      radial-gradient(circle at 70% 60%, #d4ae7b, transparent 30%),
+      linear-gradient(135deg,#151c29,#443449,#171b22);
+}
+.painting.four::before {
+    width: 55%;
+    height: 55%;
+    border: 2px solid #e5c89a;
+    box-shadow: 0 0 35px #e8c28b66;
+    transform: rotate(45deg);
+}
+
+.painting.five {
+    background:
+      radial-gradient(ellipse at 50% 50%, #f4d5a0 0%, #a77e60 15%, transparent 40%),
+      linear-gradient(160deg,#242332,#59404a,#15151b);
+}
+.painting.five::before {
+    width: 42%;
+    height: 62%;
+    border: 2px solid #e8d1a9;
+    box-shadow: 0 0 60px #d8bd83aa;
+    border-radius: 50% 50% 0 0;
+}
+
+.painting-label {
+    position: absolute;
+    z-index: 2;
+    bottom: 15px;
+    left: 15px;
+    color: #e8d6b8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    opacity: .8;
+}
+
+.art-info {
+    padding: 19px 5px;
+}
+
+.art-number {
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.art-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-top: 7px;
+}
+
+.art-info p {
+    font-size: 10px;
+    color: #928b82;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+.art-card:last-child {
+    grid-column: 1 / -1;
+    width: 70%;
+    margin: auto;
+}
+
+/* ART DETAIL */
+
+#detail {
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+    padding: 45px 7%;
+    animation: reveal .8s ease;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 10px;
+    padding: 10px 0;
+}
+
+.detail-content {
+    max-width: 1000px;
+    margin: 65px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.detail-picture {
+    min-height: 420px;
+    padding: 15px;
+    background: linear-gradient(135deg,#d5b57b,#453d30,#c5a46d);
+}
+
+.detail-picture .painting {
+    min-height: 390px;
+}
+
+.detail-copy .art-number {
+    display: block;
+    margin-bottom: 20px;
+}
+
+.detail-copy h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(43px,6vw,70px);
+    line-height: 1;
+}
+
+.detail-copy .description {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.7;
+    color: #c0b7aa;
+    margin-top: 30px;
+}
+
+.detail-copy .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 28px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.next-btn {
+    margin-top: 40px;
+    border: 1px solid #9d855c;
+    background: transparent;
+    color: var(--gold);
+    padding: 14px 25px;
+    letter-spacing: 2px;
+    font-size: 10px;
+    transition: .3s;
+}
+
+.next-btn:hover {
+    background: var(--gold);
+    color: black;
+}
+
+/* FINAL ROOM */
+
+#final {
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 20px;
+    animation: reveal 1.4s ease;
+}
+
+.final-content {
+    max-width: 750px;
+}
+
+.final-symbol {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 90px;
+    color: var(--gold);
+    text-shadow: 0 0 35px #d8bd8377;
+    margin-bottom: 20px;
+}
+
+.final-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(43px, 8vw, 83px);
+    font-weight: 300;
+    line-height: 1.05;
+}
+
+.final-content h2 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.final-content p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #bcb2a4;
+    line-height: 1.7;
+    margin-top: 32px;
+}
+
+.final-wish {
+    margin-top: 75px;
+    padding-top: 30px;
+    border-top: 1px solid #b99b6855;
+}
+
+.final-wish h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 6vw, 58px);
+    color: var(--gold);
+}
+
+.final-wish small {
+    display: block;
+    color: #9d9386;
+    letter-spacing: 4px;
+    font-size: 9px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #655e55;
+    font-size: 9px;
+    letter-spacing: 3px;
+    padding: 25px;
+}
+
+/* ANIMATION */
+
+@keyframes reveal {
+    from {opacity:0; transform:translateY(18px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:700px) {
+    #gallery {padding: 35px 6% 60px;}
+    .collection {gap: 28px 14px;}
+    .artwork {padding: 7px;}
+    .art-info h3 {font-size: 22px;}
+    .art-info p {font-size: 9px;}
+    .art-card:last-child {width: 100%;}
+    .detail-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin: 40px auto;
+    }
+    .detail-picture {min-height: 300px;}
+    .detail-picture .painting {min-height: 280px;}
+    .detail-copy h2 {font-size: 49px;}
+    .gallery-heading {padding: 65px 5px 45px;}
+    .eyebrow {letter-spacing: 4px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient"></div>
+<div class="grain"></div>
+
+<!-- ENTRANCE -->
+
+<section id="entrance">
+    <div class="entrance-content">
+        <div class="eyebrow">A Private Exhibition · 2026</div>
+
+        <h1 class="main-title">
+            The Art of
+            <span>Her Existence</span>
+        </h1>
+
+        <p class="entrance-subtitle">
+            Some souls are too beautiful to be described.
+            They deserve an entire exhibition.
+        </p>
+
+        <button class="enter-btn" onclick="enterGallery()">
+            ENTER THE EXHIBITION &nbsp; →
+        </button>
+    </div>
+
+    <div class="entrance-bottom">
+        CURATED WITH LOVE · EXCLUSIVELY FOR HER
+    </div>
+</section>
+
+<!-- MAIN GALLERY -->
+
+<section id="gallery" class="hidden">
+
+    <div class="topline">
+        <span>PRIVATE ART COLLECTION</span>
+        <span>NO. 015</span>
+    </div>
+
+    <div class="gallery-heading">
+        <div class="eyebrow">The Collection</div>
+        <h2>Five Pieces of a Soul</h2>
+        <p>EVERY MASTERPIECE HAS A STORY. EXPLORE HERS.</p>
+    </div>
+
+    <div class="collection" id="collection"></div>
+
+    <footer>
+        THE ART OF HER EXISTENCE · A COLLECTION MADE WITH LOVE
+    </footer>
+
+</section>
+
+<!-- ART DETAIL -->
+
+<section id="detail" class="hidden">
+    <button class="back-btn" onclick="backToGallery()">
+        ← BACK TO COLLECTION
+    </button>
+
+    <div class="detail-content">
+        <div class="detail-picture">
+            <div class="painting" id="detailPainting">
+                <div class="painting-label">ORIGINAL COLLECTION</div>
+            </div>
+        </div>
+
+        <div class="detail-copy">
+            <span class="art-number" id="detailNumber"></span>
+            <h2 id="detailTitle"></h2>
+            <p class="description" id="detailDescription"></p>
+            <p class="quote" id="detailQuote"></p>
+
+            <button class="next-btn" onclick="nextArtwork()">
+                NEXT MASTERPIECE →
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL ROOM -->
+
+<section id="final" class="hidden">
+    <div class="final-content">
+
+        <div class="eyebrow">The Final Exhibition</div>
+
+        <div class="final-symbol">✧</div>
+
+        <h2>
+            The Original
+            <span>Masterpiece.</span>
+        </h2>
+
+        <p>
+            We tried to capture your laughter in colours,
+            your kindness in paintings, your strength in art
+            and your beautiful soul in words.
+            <br><br>
+            But perhaps the greatest work of art
+            was never something we could create.
+            It was always you.
+        </p>
+
+        <div class="final-wish">
+            <h3>Happy Birthday,<br>Chitti Madam! ❤️</h3>
+            <small>YOU WILL ALWAYS BE A MASTERPIECE.</small>
+        </div>
+
+    </div>
+</section>
+
+<script>
+
+const artworks = [
+{
+    title: "The Beautiful Chaos",
+    subtitle: "A little madness, a lot of magic.",
+    description: "A little unpredictable, sometimes dramatic, occasionally impossible to understand, but always unforgettable. This painting celebrates the beautiful chaos that makes you YOU. The laughter, the madness, the little things that make ordinary days extraordinary.",
+    quote: "Some people bring order into a room. You bring a whole new kind of magic.",
+    art: "one"
+},
+{
+    title: "A Heart Full of Colours",
+    subtitle: "The beauty of feeling everything.",
+    description: "Behind every smile is a heart that feels deeply. A heart that cares, remembers little things, loves in its own way and finds beauty in moments others might overlook. Not every beautiful thing needs to be loud.",
+    quote: "Your heart has colours the world has not yet learned to name.",
+    art: "two"
+},
+{
+    title: "The Unwritten Strength",
+    subtitle: "A strength that doesn't ask to be seen.",
+    description: "Some of the strongest souls are the ones who never announce their strength. They carry their stories quietly, find a way through difficult days and continue hoping for better ones. This artwork is for that strength.",
+    quote: "Even the stars shine brightest in the darkest skies.",
+    art: "three"
+},
+{
+    title: "A Connection Beyond Words",
+    subtitle: "Some bonds need no explanation.",
+    description: "There are people with whom silence feels comfortable, laughter comes naturally and even the smallest memories become precious. This painting represents a connection that cannot be measured by distance or described by ordinary words.",
+    quote: "Some connections are not made of words. They are made of forever.",
+    art: "four"
+},
+{
+    title: "The Masterpiece Yet to Come",
+    subtitle: "Her story is still being painted.",
+    description: "There are countless beautiful chapters waiting to be written. Places yet to be seen, dreams yet to be lived, laughter yet to be shared and memories yet to be created. Your story is so much bigger than any single moment.",
+    quote: "The most beautiful parts of your story are still waiting for you.",
+    art: "five"
+}
+];
+
+let current = 0;
+
+function showSection(id) {
+    ["entrance","gallery","detail","final"].forEach(section => {
+        document.getElementById(section).classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+    window.scrollTo({top:0, behavior:"instant"});
+}
+
+function enterGallery() {
+    renderGallery();
+    showSection("gallery");
+}
+
+function renderGallery() {
+    const collection = document.getElementById("collection");
+
+    collection.innerHTML = artworks.map((art,index) => `
+        <div class="art-card" onclick="openArtwork(${index})">
+            <div class="artwork">
+                <div class="painting ${art.art}">
+                    <div class="painting-label">ARTWORK Nº 0${index+1}</div>
+                </div>
+            </div>
+            <div class="art-info">
+                <div class="art-number">EXHIBIT 0${index+1}</div>
+                <h3>${art.title}</h3>
+                <p>${art.subtitle}</p>
+            </div>
+        </div>
+    `).join("");
+}
+
+function openArtwork(index) {
+    current = index;
+    const art = artworks[current];
+
+    document.getElementById("detailNumber").textContent =
+        "EXHIBIT 0" + (current+1);
+
+    document.getElementById("detailTitle").textContent = art.title;
+    document.getElementById("detailDescription").textContent = art.description;
+    document.getElementById("detailQuote").textContent = "“" + art.quote + "”";
+
+    const picture = document.getElementById("detailPainting");
+    picture.className = "painting " + art.art;
+    picture.innerHTML = '<div class="painting-label">ORIGINAL COLLECTION</div>';
+
+    const nextButton = document.querySelector(".next-btn");
+
+    nextButton.textContent =
+        current === artworks.length-1
+        ? "ENTER THE FINAL ROOM ✧"
+        : "NEXT MASTERPIECE →";
+
+    showSection("detail");
+}
+
+function nextArtwork() {
+    if(current < artworks.length-1) {
+        openArtwork(current+1);
+    } else {
+        showSection("final");
+    }
+}
+
+function backToGallery() {
+    showSection("gallery");
+}
+
+</script>
+
+</body>
+</html>
